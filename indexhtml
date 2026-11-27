@@ -1,5 +1,516 @@
 
-<H1> this is a product of dryfruits items   </h1>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nutri-Dryfruits | Healthy Living</title>
 
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 
-<H1> this is nuts item product  </h1>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: #fffdf7;
+    color: #263b2c;
+}
+
+header {
+    background: #243b2b;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    color: #f0c77d;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 25px;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #e7b85f;
+}
+
+.hero {
+    min-height: 550px;
+    background: #f5f0e5;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding: 60px 8%;
+    gap: 30px;
+}
+
+.hero-content {
+    max-width: 520px;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 58px;
+    line-height: 1.15;
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    color: #c18b40;
+}
+
+.hero p {
+    color: #74796e;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.btn {
+    display: inline-block;
+    background: #243b2b;
+    color: white;
+    padding: 14px 25px;
+    border-radius: 4px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #c18b40;
+}
+
+.hero img {
+    width: 43%;
+    max-width: 480px;
+    height: 390px;
+    object-fit: cover;
+    border-radius: 180px 180px 5px 5px;
+}
+
+section {
+    padding: 75px 8%;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-title h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    margin-bottom: 12px;
+}
+
+.section-title p {
+    color: #85877e;
+}
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+}
+
+.product {
+    background: white;
+    border: 1px solid #eee9dd;
+    border-radius: 7px;
+    overflow: hidden;
+    text-align: center;
+    transition: 0.3s;
+    padding-bottom: 20px;
+}
+
+.product:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 30px #00000012;
+}
+
+.product img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.product h3 {
+    font-family: 'Playfair Display', serif;
+    margin: 18px 0 8px;
+    font-size: 21px;
+}
+
+.product p {
+    color: #85877e;
+    font-size: 13px;
+    padding: 0 10px;
+}
+
+.price {
+    color: #b47b31;
+    font-weight: bold;
+    margin: 13px;
+}
+
+.add-btn {
+    background: #243b2b;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.add-btn:hover {
+    background: #c18b40;
+}
+
+.about {
+    background: #f5f0e5;
+    text-align: center;
+}
+
+.about p {
+    max-width: 750px;
+    margin: auto;
+    line-height: 1.9;
+    color: #72796e;
+}
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    margin-top: 35px;
+}
+
+.feature {
+    padding: 25px;
+    background: white;
+    border-radius: 6px;
+}
+
+.feature h3 {
+    margin-bottom: 10px;
+    color: #b47b31;
+}
+
+.feature p {
+    font-size: 13px;
+}
+
+.review {
+    background: #fff;
+    text-align: center;
+}
+
+.review p {
+    font-family: 'Playfair Display', serif;
+    font-size: 19px;
+    max-width: 600px;
+    margin: auto;
+    line-height: 1.7;
+}
+
+.newsletter {
+    background: #eae3d3;
+    text-align: center;
+}
+
+.newsletter input {
+    padding: 14px;
+    width: 260px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    margin-top: 20px;
+}
+
+.newsletter button {
+    padding: 14px 20px;
+    background: #243b2b;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+footer {
+    background: #243b2b;
+    color: white;
+    text-align: center;
+    padding: 35px;
+}
+
+footer p {
+    margin: 10px;
+    color: #d0d7cd;
+    font-size: 13px;
+}
+
+#cart {
+    color: white;
+    font-size: 14px;
+}
+
+@media(max-width: 850px) {
+    .products {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero h1 {
+        font-size: 42px;
+    }
+}
+
+@media(max-width: 600px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav a {
+        margin: 0 7px;
+        font-size: 12px;
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .hero img {
+        width: 100%;
+        height: 280px;
+    }
+
+    .products {
+        grid-template-columns: 1fr;
+    }
+
+    .features {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">🌿 Nutri-Dryfruits</div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#products">Products</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <div id="cart">🛒 Cart: <span id="count">0</span></div>
+</header>
+
+<!-- HOME SECTION -->
+<section class="hero" id="home">
+
+    <div class="hero-content">
+        <h1>Eat Healthy.<br>Live <span>Happy.</span></h1>
+
+        <p>
+            Welcome to Nutri-Dryfruits!
+            Discover the natural goodness of almonds,
+            cashews, walnuts, dates and many more.
+            Healthy snacks for a healthier lifestyle.
+        </p>
+
+        <a href="#products" class="btn">Explore Products →</a>
+    </div>
+
+    <img src="https://images.unsplash.com/photo-1608797178974-15b35a64ede9?auto=format&fit=crop&w=900&q=80"
+         alt="Healthy dry fruits">
+</section>
+
+<!-- PRODUCTS SECTION -->
+<section id="products">
+
+    <div class="section-title">
+        <h2>Our Products</h2>
+        <p>Natural goodness in every bite!</p>
+    </div>
+
+    <div class="products">
+
+        <div class="product">
+            <img src="https://images.unsplash.com/photo-1508061253366-f7da158b6d46?auto=format&fit=crop&w=600&q=80"
+                 alt="Almonds">
+            <h3>Premium Almonds</h3>
+            <p>Crunchy and nutritious almonds.</p>
+            <div class="price">Rs. 450 / 250g</div>
+            <button class="add-btn" data-name="Almonds">Add to Cart</button>
+        </div>
+
+        <div class="product">
+            <img src="https://images.unsplash.com/photo-1606923829579-0cb981a83e2e?auto=format&fit=crop&w=600&q=80"
+                 alt="Cashews">
+            <h3>Royal Cashews</h3>
+            <p>Delicious and creamy cashew nuts.</p>
+            <div class="price">Rs. 550 / 250g</div>
+            <button class="add-btn" data-name="Cashews">Add to Cart</button>
+        </div>
+
+        <div class="product">
+            <img src="https://images.unsplash.com/photo-1515543904379-3d757prac5?auto=format&fit=crop&w=600&q=80"
+                 alt="Walnuts">
+            <h3>Golden Walnuts</h3>
+            <p>Wholesome walnuts with natural crunch.</p>
+            <div class="price">Rs. 500 / 250g</div>
+            <button class="add-btn" data-name="Walnuts">Add to Cart</button>
+        </div>
+
+        <div class="product">
+            <img src="https://images.unsplash.com/photo-1596591606975-97ee5cef3a1e?auto=format&fit=crop&w=600&q=80"
+                 alt="Dates">
+            <h3>Sweet Dates</h3>
+            <p>Naturally sweet and energy-rich dates.</p>
+            <div class="price">Rs. 400 / 250g</div>
+            <button class="add-btn" data-name="Dates">Add to Cart</button>
+        </div>
+
+    </div>
+</section>
+
+<!-- ABOUT SECTION -->
+<section class="about" id="about">
+
+    <div class="section-title">
+        <h2>About Nutri-Dryfruits</h2>
+    </div>
+
+    <p>
+        At Nutri-Dryfruits, we believe that healthy eating
+        should be delicious and enjoyable. We bring you
+        carefully selected nuts and dried fruits to make
+        your everyday lifestyle healthier. Our mission is
+        to provide quality products with natural goodness.
+    </p>
+
+    <div class="features">
+
+        <div class="feature">
+            <h3>🌿 100% Natural</h3>
+            <p>Enjoy the goodness of naturally delicious snacks.</p>
+        </div>
+
+        <div class="feature">
+            <h3>💚 Healthy Choice</h3>
+            <p>A tasty way to add nuts and fruits to your diet.</p>
+        </div>
+
+        <div class="feature">
+            <h3>📦 Quality Packing</h3>
+            <p>Carefully packed to maintain freshness and quality.</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- REVIEW SECTION -->
+<section class="review">
+
+    <div class="section-title">
+        <h2>Customer Reviews</h2>
+    </div>
+
+    <p>
+        "Nutri-Dryfruits has become my favourite place
+        for healthy snacks. The products are delicious
+        and the quality is amazing!"
+    </p>
+
+    <br>
+    <strong>★★★★★</strong>
+    <p>Happy Customer</p>
+
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter" id="contact">
+
+    <h2>Stay Healthy With Us!</h2>
+    <p>Subscribe to receive updates and special offers.</p>
+
+    <form id="subscribe">
+        <input type="email" placeholder="Enter your email" required>
+        <button type="submit">Subscribe</button>
+    </form>
+
+</section>
+
+<!-- FOOTER -->
+<footer>
+
+    <h2>🌿 Nutri-Dryfruits</h2>
+
+    <p>Healthy Snacks | Natural Goodness | Happy Living</p>
+
+    <p>📍 Butwal, Nepal</p>
+
+    <p>© 2026 Nutri-Dryfruits. All Rights Reserved.</p>
+
+</footer>
+
+<!-- JAVASCRIPT + JQUERY -->
+<script>
+
+$(document).ready(function() {
+
+    let count = 0;
+
+    // Add to cart
+    $(".add-btn").click(function() {
+
+        let product = $(this).data("name");
+
+        count++;
+
+        $("#count").text(count);
+
+        alert(product + " added to your cart!");
+
+    });
+
+    // Newsletter subscription
+    $("#subscribe").submit(function(e) {
+
+        e.preventDefault();
+
+        let email = $(this).find("input").val();
+
+        alert("Thank you for subscribing: " + email);
+
+        $(this)[0].reset();
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>
